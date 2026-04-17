@@ -1,0 +1,8 @@
+*.pyc
+__pycache__/
+*.db
+~/.agent-p2p/
+*.log
+.idea/
+.vscode/
+*.egg-info/
