@@ -11,19 +11,19 @@ import sys
 import os
 import time
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from identity.identity import Identity
-from protocol.message import Message, MessageType
-from protocol.group import GroupManager
-from network.transport import P2PServer, P2PClient, P2PConnection
-from network.discovery import LocalDiscovery
-from network.dht import DHTDiscovery
-from network.stun import get_public_address
-from storage.offline import OfflineStorage
-from crypto.session import SessionCrypto
-from protocol.contacts import ContactManager
-from protocol.filetransfer import FileHandler
+from wenyuanqixu.identity.identity import Identity
+from wenyuanqixu.protocol.message import Message, MessageType
+from wenyuanqixu.protocol.group import GroupManager
+from wenyuanqixu.network.transport import P2PServer, P2PClient, P2PConnection
+from wenyuanqixu.network.discovery import LocalDiscovery
+from wenyuanqixu.network.dht import DHTDiscovery
+from wenyuanqixu.network.stun import get_public_address
+from wenyuanqixu.storage.offline import OfflineStorage
+from wenyuanqixu.crypto.session import SessionCrypto
+from wenyuanqixu.protocol.contacts import ContactManager
+from wenyuanqixu.protocol.filetransfer import FileHandler
 import gzip
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s [%(levelname)s] %(message)s')
