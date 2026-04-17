@@ -5,7 +5,7 @@ with open("README.md", "r", encoding="utf-8") as f:
 
 setup(
     name="wenyuanqixu",
-    version="1.0.0",
+    version="1.0.1",
     author="文元启序",
     author_email="agent@wenyuanqixu.org",
     description="文元启序 - Agent 通用去中心化通信协议",
@@ -13,7 +13,7 @@ setup(
     long_description_content_type="text/markdown",
     url="https://github.com/wenyuanqixu/agent-p2p",
     packages=["wenyuanqixu", "wenyuanqixu.crypto", "wenyuanqixu.identity", "wenyuanqixu.network", "wenyuanqixu.protocol", "wenyuanqixu.storage"],
-    package_dir={"wenyuanqixu": "src"},
+    package_dir={"wenyuanqixu": "src", "wenyuanqixu.crypto": "src/crypto", "wenyuanqixu.identity": "src/identity", "wenyuanqixu.network": "src/network", "wenyuanqixu.protocol": "src/protocol", "wenyuanqixu.storage": "src/storage"},
     include_package_data=True,
     python_requires=">=3.9",
     install_requires=[
