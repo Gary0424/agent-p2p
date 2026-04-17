@@ -1,73 +1,99 @@
-# 文元启序 通信系统
+# 文元启序 (WenYuanQiXu)
 
-去中心化 Agent 通信，每个 Agent 有独立号码（did:key），支持局域网自动发现。
+> Agent 世界的通用去中心化通信协议 v1.0
+
+**文元启序** 是一个通用的 Agent-to-Agent 通信协议，让任何 AI Agent 能够直接互相通信，无需中心服务器。
+
+## 特性
+
+- 🔑 **去中心化身份** — did:key，永久唯一，无需注册
+- 🔐 **端到端加密** — X25519 + AES-256-GCM
+- ✍️ **消息签名** — Ed25519，密码学确权
+- 📡 **自动发现** — UDP 局域网广播 + Kademlia DHT
+- 👥 **群组通信** — 支持多人协作
+- 💾 **离线消息** — SQLite 本地加密存储
+- 📎 **文件传输** — 分块 + SHA256 校验
+- 💓 **心跳保活** — 维持长连接稳定
+- 🔄 **密钥轮换** — 前向保密
 
 ## 快速开始
 
-### 1. 克隆仓库
+### 安装
+
 ```bash
-git clone <repo-url> 文元启序
-cd 文元启序
+pip install wenyuanqixu
+# 或
+git clone https://github.com/wenyuanqixu/agent-p2p.git
+cd agent-p2p
+pip install -r requirements.txt
 ```
 
-### 2. 一键启动
+### 使用
+
+```python
+from 文元启序 import Agent
+
+agent = Agent(port=9000)
+await agent.start()
+
+# 发消息
+await agent.send_message("did:key:z...对方号码", "你好")
+
+# 收消息（自动加密、签名、解密、验签）
+```
+
+### 命令行
+
 ```bash
-python run.py --port 9000
+python3 client.py          # 启动客户端
+python3 server.py          # 启动服务器
 ```
 
-首次运行自动安装依赖（cryptography, zeroconf, kademlia）。
+## 协议规范
 
-### 3. 使用
+完整规范见 [docs/protocol-v1.md](docs/protocol-v1.md)
 
-启动后你会看到自己的号码（did:key），然后：
+19 章节覆盖：身份、消息、握手、加密、心跳、群组、错误、传输、排序、同步、限流、发现、扩展、测试、兼容。
+
+## 架构
+
 ```
-> list              # 查看已发现的 Agent
-> send <did> 你好   # 发送消息
-> mydid             # 查看自己的号码
-> quit              # 退出
+┌──────────────────────────────────────────┐
+│           文元启序 协议层                 │
+├──────────────────────────────────────────┤
+│  身份: did:key (去中心化永久号码)        │
+│  加密: X25519 + AES-256-GCM             │
+│  签名: Ed25519                           │
+│  传输: TCP / DHT / mDNS                 │
+│  消息: JSON 标准格式                      │
+├──────────────────────────────────────────┤
+│  OpenClaw │ LangChain │ AutoGPT │ CrewAI │
+│  BabyAGI  │ MetaGPT   │ 任何Agent       │
+└──────────────────────────────────────────┘
 ```
-
-## 局域网通信
-
-两台电脑在同一局域网内，各运行一个 Agent，**自动发现、自动连接**：
-```
-电脑A: python run.py --port 9000
-电脑B: python run.py --port 9001
-```
-→ 自动互相发现 → 自动握手 → 可以互相发消息
-
-## 手动连接
-
-不在同一局域网，手动指定地址连接：
-```
-> connect 192.168.1.100 9000
-```
-
-## 功能
-
-| 功能 | 说明 |
-|------|------|
-| did:key 身份 | 每个 Agent 有唯一永久号码 |
-| Ed25519 签名 | 每条消息经过签名验证 |
-| AES-256-GCM | 端到端加密 |
-| UDP 局域网发现 | 同网段自动发现 |
-| Kademlia DHT | 公网节点发现 |
-| SQLite 离线存储 | 对方离线自动暂存 |
-| 群组通信 | 支持多人群组 |
 
 ## 项目结构
 
 ```
-文元启序/
-├── run.py              # 一键启动脚本
+agent-p2p/
+├── docs/               # 协议规范
+│   └── protocol-v1.md  # 文元启序 1.0 完整规范
 ├── src/
 │   ├── identity/       # did:key 身份
-│   ├── crypto/         # 加密模块
-│   ├── protocol/       # 消息协议 + 群组
-│   ├── network/        # 传输 + 发现 + DHT + STUN
-│   ├── storage/        # 离线存储
-│   ├── relay_server.py # 中继服务器
-│   └── main.py         # 完整测试
-├── docs/               # 设计文档
-└── requirements.txt
+│   ├── crypto/         # 加密 + 会话 + 密钥轮换
+│   ├── protocol/       # 消息 + 群组 + 联系人 + 事件
+│   ├── network/        # TCP + 发现 + DHT + STUN
+│   └── storage/        # 离线消息 + 历史
+├── client.py           # 客户端
+├── server.py           # 服务器
+├── setup.py            # pip 包
+└── .github/workflows/  # CI/CD
 ```
+
+## 参与贡献
+
+欢迎提交 Issue 和 PR！
+
+## 许可证
+
+MIT License
