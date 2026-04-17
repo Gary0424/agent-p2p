@@ -12,8 +12,9 @@ setup(
     long_description=long_description,
     long_description_content_type="text/markdown",
     url="https://github.com/wenyuanqixu/agent-p2p",
-    packages=find_packages(where="src"),
-    package_dir={"": "src"},
+    packages=["wenyuanqixu", "wenyuanqixu.crypto", "wenyuanqixu.identity", "wenyuanqixu.network", "wenyuanqixu.protocol", "wenyuanqixu.storage"],
+    package_dir={"wenyuanqixu": "src"},
+    include_package_data=True,
     python_requires=">=3.9",
     install_requires=[
         "cryptography>=42.0.0",
